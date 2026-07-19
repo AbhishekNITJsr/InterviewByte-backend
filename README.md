@@ -106,3 +106,10 @@ The robust Node.js and Express backend powering the InterviewByte.AI platform. I
     - `timeTaken`: Number (Seconds spent answering)
 
 #### 4.4 Backend Processing Flow
+[Client Request] ──► Auth Middleware (Verify JWT Cookie) ──► Check Credit Balance
+│
+▼
+[AI Evaluation] ◄── Save Evaluation to MongoDB ◄── LLM Prompt Execution (OpenAI/Gemini)
+│
+▼
+Deduct User Credits ──► Return JSON Response / Audio Stream Blob to Client
